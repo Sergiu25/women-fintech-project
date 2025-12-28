@@ -1,59 +1,322 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Women in FinTech – Laravel Project
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aceasta este o aplicatie web dezvoltata folosind framework-ul Laravel, realizata in cadrul unui proiect de echipa.
+Aplicatia implementeaza operatii CRUD, relatii intre entitati, validare server-side si o interfata web responsive folosind Bootstrap.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Tehnologii folosite
+- PHP 8.x
+- Laravel 12
+- MySQL
+- Bootstrap
+- Vite
+- Node.js & npm
+- Composer
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Clonarea proiectului
 
-## Learning Laravel
+```bash
+git clone https://github.com/Sergiu25/women-fintech-project.git
+cd women-fintech-project
+```
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Instalarea dependintelor
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Dependinte PHP (Laravel)
+```bash
+composer install
+```
+### Dependinte Node (Bootstrap, Vite)
+```bash
+npm install
+```
+---
 
-## Laravel Sponsors
+## Configurarea mediului (.env)
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### Crearea fisierului .env
+```bash
+cp .env.example .env
+```
+### Generarea cheii aplicatiei
+```bash
+php artisan key:generate
+```
+### Configurarea bazei de date in .env
 
-### Premium Partners
+```bash 
+env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=women_fintech
+DB_USERNAME=root
+DB_PASSWORD=
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Asigurati-va ca baza de date women_fintech exista in MySQL.
+```
+---
 
-## Contributing
+## Rularea migratiilor
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+php artisan migrate
+```
+Aceasta comanda creeaza tabelele necesare in baza de date.
 
-## Code of Conduct
+---
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Pornirea aplicatiei (IMPORTANT)
 
-## Security Vulnerabilities
+Aplicatia necesita doua procese rulate in paralel, in doua terminale diferite.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Terminal 1 – Server Laravel (PHP)
+```bash
+php artisan serve
+```
+Aplicatia va fi accesibila la:
+http://127.0.0.1:8000
 
-## License
+### Terminal 2 – Vite (asset-uri front-end)
+```bash
+npm run dev
+```
+Fara acest proces, Bootstrap si stilizarea NU vor functiona corect.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+## Functionalitati principale
+- CRUD complet pentru Members
+- Cautare, filtrare si paginare
+- Export CSV pentru lista de membri
+- Success Stories (relatie One-to-Many cu Members)
+- Events (entitate separata)
+- Validare server-side
+- Interfata Bootstrap responsive
+
+---
+
+## Structura importanta a proiectului
+- routes/web.php – definirea rutelor
+- app/Http/Controllers – logica aplicatiei
+- app/Models – modelele Eloquent
+- resources/views – interfata Blade
+- database/migrations – structura bazei de date
+
+---
+
+## Observatii
+- Fisierul .env NU este inclus in repository si trebuie creat local
+- Folderele vendor/ si node_modules/ se genereaza local
+- Aplicatia porneste direct pe pagina /members
+
+---
+
+## Troubleshooting
+
+Daca apar erori, rulati:
+```bash
+php artisan optimize:clear
+composer dump-autoload
+```
+Apoi reporniti serverele:
+- php artisan serve
+- npm run dev
+
+---
+
+Aplicația este o aplicație web dezvoltată în PHP, folosind framework-ul Laravel, care rulează local într-un mediu de dezvoltare compus din mai multe procese distincte: un server PHP, un proces Node.js pentru asset-uri și un server MySQL pentru persistența datelor. Aplicația este server-side rendered, ceea ce înseamnă că HTML-ul final este generat pe server și trimis browserului ca răspuns complet.
+
+________________________________________
+
+## Pornirea aplicației (execuție efectivă)
+
+Pentru ca aplicația să funcționeze corect în mediul de dezvoltare, sunt necesare două procese active, rulate în paralel.
+
+### 1. Pornirea serverului Laravel (PHP)
+
+Aplicația back-end este pornită cu comanda:
+```bash
+php artisan serve
+```
+
+Această comandă pornește un server PHP built-in care ascultă, de regulă, pe `127.0.0.1:8000`. Acest server este responsabil exclusiv de:
+- primirea request-urilor HTTP,
+- rularea codului PHP,
+- interacțiunea cu baza de date,
+- generarea răspunsurilor HTML.
+
+Fără acest proces, aplicația Laravel nu poate răspunde la cereri din browser.
+
+________________________________________
+
+### 2. Pornirea procesului Vite (Node.js)
+
+Într-un alt terminal, se pornește procesul de build al asset-urilor:
+```bash
+npm run dev
+```
+
+Această comandă pornește Vite, un server Node.js separat, care:
+- compilează CSS-ul și JavaScript-ul din `resources/`,
+- servește fișierele compilate către browser,
+- monitorizează modificările și reîncarcă automat asset-urile.
+
+Este important de înțeles că:
+- Vite nu rulează logica aplicației,
+- Vite nu interacționează cu baza de date,
+- Vite există doar pentru front-end.
+
+Laravel și Vite sunt două procese diferite, care comunică doar indirect prin browser.
+
+________________________________________
+
+## Entry point și bootstrap-ul Laravel
+
+Când browserul accesează `http://127.0.0.1:8000`, request-ul HTTP ajunge la fișierul:
+```
+public/index.php
+```
+
+Acesta este singurul punct de intrare în aplicația Laravel. De aici începe execuția efectivă a codului PHP.
+
+În acest fișier:
+1. este încărcat autoloader-ul Composer (`vendor/autoload.php`),
+2. este creat obiectul `Illuminate\Foundation\Application`,
+3. sunt înregistrate serviciile de bază (container, config, logging),
+4. request-ul este capturat și trimis către kernel-ul HTTP.
+
+________________________________________
+
+## Kernel, middleware și pipeline-ul de request
+
+Kernel-ul HTTP este responsabil de aplicarea middleware-urilor. Middleware-urile sunt executate într-un pipeline și pot:
+- valida sesiuni,
+- verifica token-uri CSRF,
+- modifica request-ul sau response-ul,
+- opri execuția dacă anumite condiții nu sunt îndeplinite.
+
+Abia după ce pipeline-ul de middleware este parcurs complet, request-ul ajunge în sistemul de routing.
+
+________________________________________
+
+## Routing și rezolvarea controllerelor
+
+Laravel caută ruta potrivită în `routes/web.php`. Fiecare rută este asociată unei metode dintr-un controller.
+
+De exemplu:
+- ruta `/members` este asociată metodei `index()` din `MemberController`.
+
+Laravel nu instanțiază controllerul manual. El folosește Service Container-ul, un mecanism de inversare a controlului care:
+- creează instanța controllerului,
+- injectează automat dependențele,
+- gestionează ciclul de viață al obiectelor.
+
+________________________________________
+
+## Route Model Binding și rezolvarea automată a entităților
+
+Atunci când o metodă de controller primește ca parametru un model, de exemplu:
+```php
+public function create(Member $member)
+```
+
+Laravel:
+1. extrage valoarea din URL (`{member}`),
+2. execută automat un query `SELECT` pe tabelul `members`,
+3. dacă rezultatul există, injectează instanța `Member`,
+4. dacă nu există, returnează automat un răspuns 404.
+
+Acest mecanism elimină codul repetitiv și reduce riscul de erori.
+
+________________________________________
+
+## ORM-ul Eloquent și execuția SQL
+
+Modelele sunt implementate cu Eloquent ORM. Acesta funcționează ca un strat de abstractizare peste SQL.
+
+Important de înțeles:
+- metodele precum `Member::query()` sau `->where()` nu execută SQL imediat,
+- SQL-ul este generat și executat doar când datele sunt efectiv necesare.
+
+La execuție:
+1. Eloquent construiește query-ul,
+2. îl trimite către driverul MySQL,
+3. MySQL execută query-ul,
+4. rezultatul este mapat în obiecte PHP.
+
+________________________________________
+
+## Migrații și integritatea datelor
+
+Migrațiile definesc schema bazei de date într-un mod controlat. Ele sunt rulate o singură dată și țin evidența modificărilor prin tabelul `migrations`.
+
+Constrângerile de tip foreign key sunt aplicate la nivel de MySQL, nu în PHP. Astfel:
+- integritatea relațiilor este garantată de SGBD,
+- aplicația nu trebuie să verifice manual consistența datelor.
+
+________________________________________
+
+## Validarea request-urilor
+
+Validarea se execută înainte de orice operație pe bază de date. Dacă validarea eșuează:
+- execuția metodei controllerului este oprită,
+- datele nu sunt salvate,
+- utilizatorul este redirecționat,
+- erorile sunt injectate automat în view.
+
+Acest mecanism protejează aplicația împotriva datelor invalide sau malițioase.
+
+________________________________________
+
+## Blade, compilare și caching
+
+View-urile Blade sunt compilate în fișiere PHP cache-uite. La primul request, Blade:
+- parsează template-ul,
+- generează PHP,
+- salvează rezultatul în cache.
+
+La request-urile următoare, Laravel folosește versiunea compilată, ceea ce crește performanța.
+
+________________________________________
+
+## Asset-uri și comunicarea cu Vite
+
+CSS-ul și JavaScript-ul nu sunt servite de Laravel. Browserul le descarcă direct de la serverul Vite. Laravel doar include referințele corecte în HTML prin directiva `@vite`.
+
+Această separare face aplicația mai scalabilă și mai ușor de optimizat.
+
+________________________________________
+
+## Export CSV și streaming
+
+Exportul CSV folosește un stream de date. Fișierul nu este creat pe disc. Datele sunt scrise direct în fluxul de output, ceea ce:
+- reduce consumul de memorie,
+- permite exporturi rapide,
+- este sigur pentru fișiere mari.
+
+________________________________________
+
+## Execuție distribuită pe componente
+- Browser: trimite request-uri și afișează HTML
+- Laravel (PHP): procesează logica și generează HTML
+- MySQL: persistă datele
+- Node.js / Vite: gestionează asset-urile
+
+Fiecare componentă rulează în propriul proces și are o responsabilitate clară.
+
+________________________________________
+
+## Concluzie tehnică finală
+
+Aplicația funcționează ca un pipeline complet, determinist și predictibil, în care fiecare request parcurge aceleași etape bine definite. Din punct de vedere tehnic, proiectul demonstrează o înțelegere solidă a:
+- lifecycle-ului unui request web,
+- separării responsabilităților,
+- execuției multi-proces,
+- ORM-ului și validării server-side,
+- integrării corecte front-end / back-end.
+
